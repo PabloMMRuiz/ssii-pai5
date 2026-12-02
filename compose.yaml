@@ -24,6 +24,20 @@ services:
       - ./attacker/workspace:/workspace
       - ./evidence:/evidence
 
+  victim:
+    build:
+      context: .
+      dockerfile: docker/victim/Dockerfile
+    hostname: metasploitable
+    stdin_open: true
+    tty: true
+    # services.sh arranca los servicios vulnerables; tail mantiene vivo el contenedor
+    command: ["sh", "-c", "/bin/services.sh >/tmp/services.log 2>&1; tail -f /dev/null"]
+    # SIN no-new-privileges: la escalada SUID a root dentro de la victima debe poder ocurrir
+    networks:
+      lab:
+        ipv4_address: 172.28.5.20
+
 networks:
   lab:
     name: ssii-pai5-lab

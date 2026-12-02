@@ -10,8 +10,8 @@ $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $ProjectRoot
 try {
     switch ($Action) {
-        "build"  { docker compose build attacker }
-        "up"     { docker compose up --detach attacker }
+        "build"  { docker compose build }
+        "up"     { docker compose up --detach }
         "shell"  { docker compose exec attacker bash }
         "status" { docker compose ps }
         "logs"   { docker compose logs attacker }
