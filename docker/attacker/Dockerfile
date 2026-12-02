@@ -35,6 +35,7 @@ RUN sed -i "s|http://http.kali.org/kali/|${KALI_MIRROR}/|g" /etc/apt/sources.lis
         vim-tiny \
         wget \
         whatweb \
+        distcc \
     && if [ "$INSTALL_METASPLOIT" = "true" ]; then \
         apt-get -o Acquire::Retries=5 install --yes --no-install-recommends metasploit-framework; \
     fi \
