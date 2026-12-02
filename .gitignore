@@ -1,0 +1,6 @@
+.env
+evidence/*
+!evidence/.gitkeep
+attacker/workspace/*
+!attacker/workspace/.gitkeep
+*.pdf

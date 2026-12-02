@@ -1,0 +1,34 @@
+name: ssii-pai5
+
+services:
+  attacker:
+    build:
+      context: .
+      dockerfile: docker/attacker/Dockerfile
+      args:
+        INSTALL_METASPLOIT: ${INSTALL_METASPLOIT:-false}
+        KALI_MIRROR: ${KALI_MIRROR:-http://mirror.raiolanetworks.com/kali}
+    hostname: kali-attacker
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      lab:
+        ipv4_address: 172.28.5.10
+    volumes:
+      - ./attacker/workspace:/workspace
+      - ./evidence:/evidence
+
+networks:
+  lab:
+    name: ssii-pai5-lab
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.5.0/24
+
