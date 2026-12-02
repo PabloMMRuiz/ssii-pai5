@@ -223,7 +223,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 # SSII PAI-5 laboratory artifacts
-evidence/*
 !evidence/.gitkeep
 attacker/workspace/*
 !attacker/workspace/.gitkeep

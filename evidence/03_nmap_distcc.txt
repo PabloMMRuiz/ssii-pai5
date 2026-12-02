@@ -1,0 +1,10 @@
+# Nmap 7.991 scan initiated Wed Dec  2 12:02:58 2026 as: /usr/lib/nmap/nmap -p 3632 -sV -oN /evidence/03_nmap_distcc.txt 172.28.5.20
+Nmap scan report for ssii-pai5-victim-1.ssii-pai5-lab (172.28.5.20)
+Host is up (0.000064s latency).
+
+PORT     STATE SERVICE VERSION
+3632/tcp open  distccd distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))
+MAC Address: D2:0D:AA:4C:9F:E9 (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec  2 12:03:04 2026 -- 1 IP address (1 host up) scanned in 6.64 seconds

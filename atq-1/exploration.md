@@ -8,3 +8,6 @@ da un montón de posibles servicios y vulnerabilidades. Todo está registrado en
 3. HTTP: Puerto 80, apache 2.2.8 con PHP. Esta es mi principal vulnerabilidad
 
 Basicamente esto es la exploración general. En el ataque a PHP si que utilizamos algo más de exploración para averiguar la versión PHP concreta.
+
+
+Sobre distcc: vulnerabilidad interesante, pero el propio cliente (del atacante) ya dificulta esto por que no permite pasar scripts en bash como era nuestra intención (al no parecer codigo fuente de c para compilado). Intentamos hacer el ataque manualmente hablando directamente al servidor por nc, tampoco dio resultado. Un script de python intentando lo mismo también falló. Dejamos aquí de perseguir esta entrada (se podría haber probado Metasploit, pero quería hacerlo a mano)

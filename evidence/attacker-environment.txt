@@ -1,0 +1,18 @@
+Captured: 2026-12-02T08:31:17+00:00
+Hostname: kali-attacker
+Distribution: Kali GNU/Linux Rolling
+
+Tool versions
+-------------
+Nmap version 7.991 ( https://nmap.org )
+Nikto 2.6.1 (LW 2.5)
+WhatWeb version 0.6.4 ( https://morningstarsecurity.com/research/whatweb/ )
+gobuster version 3.8.2
+ffuf version: 2.3.0
+1.10.11#stable
+Hydra v9.7 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).
+Version: 1.9.0-jumbo-1+bleeding-ea6b98c 2026-11-16 05:20:23 +0100
+tcpdump version 4.99.7
+Python 3.14.10
+Exploit-DB package: 20261124-0kali1
+Metasploit: not installed (optional build argument)

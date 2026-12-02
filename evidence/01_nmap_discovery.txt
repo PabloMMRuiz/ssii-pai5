@@ -1,0 +1,224 @@
+# Nmap 7.991 scan initiated Wed Dec  2 12:13:07 2026 as: /usr/lib/nmap/nmap -sC -sV -p- --min-rate 1000 -Pn -oN /evidence/01_nmap_discovery.txt 172.28.5.20
+Nmap scan report for ssii-pai5-victim-1.ssii-pai5-lab (172.28.5.20)
+Host is up (0.000023s latency).
+Not shown: 65510 closed tcp ports (reset)
+PORT      STATE SERVICE     VERSION
+21/tcp    open  ftp         vsftpd 2.3.4
+|_ftp-anon: Anonymous FTP login allowed (FTP code 230)
+| ftp-syst: 
+|   STAT: 
+| FTP server status:
+|      Connected to 172.28.5.10
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
+|      Control connection is plain text
+|      Data connections will be plain text
+|      vsFTPd 2.3.4 - secure, fast, stable
+|_End of status
+22/tcp    open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+| ssh-hostkey: 
+|   1024 60:0f:cf:e1:c0:5f:6a:74:d6:90:24:fa:c4:d5:6c:cd (DSA)
+|_  2048 56:56:24:0f:21:1d:de:a7:2b:ae:61:b1:24:3d:e8:f3 (RSA)
+23/tcp    open  telnet      Linux telnetd
+25/tcp    open  smtp        Postfix smtpd
+| sslv2: 
+|   SSLv2 supported
+|   ciphers: 
+|     SSL2_RC4_128_WITH_MD5
+|     SSL2_DES_64_CBC_WITH_MD5
+|     SSL2_RC4_128_EXPORT40_WITH_MD5
+|     SSL2_RC2_128_CBC_WITH_MD5
+|     SSL2_RC2_128_CBC_EXPORT40_WITH_MD5
+|_    SSL2_DES_192_EDE3_CBC_WITH_MD5
+|_smtp-commands: metasploitable.localdomain, PIPELINING, SIZE 10240000, VRFY, ETRN, STARTTLS, ENHANCEDSTATUSCODES, 8BITMIME, DSN
+| ssl-cert: Subject: commonName=ubuntu804-base.localdomain/organizationName=OCOSA/stateOrProvinceName=There is no such thing outside US/countryName=XX
+| Not valid before: 2010-03-17T14:07:45
+|_Not valid after:  2010-04-16T14:07:45
+|_ssl-date: 2026-12-02T12:15:50+00:00; 0s from scanner time.
+80/tcp    open  http        Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+|_http-title: Metasploitable2 - Linux
+|_http-server-header: Apache/2.2.8 (Ubuntu) DAV/2
+111/tcp   open  rpcbind     2 (RPC #100000)
+| rpcinfo: 
+|   program version    port/proto  service
+|   100000  2            111/tcp   rpcbind
+|   100003  2,3,4       2049/tcp   nfs
+|   100003  2,3,4       2049/udp   nfs
+|   100005  1,2,3      50419/tcp   mountd
+|   100005  1,2,3      58275/udp   mountd
+|   100021  1,3,4      33414/tcp   nlockmgr
+|   100021  1,3,4      58022/udp   nlockmgr
+|   100024  1          42939/tcp   status
+|_  100024  1          49024/udp   status
+139/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+445/tcp   open  netbios-ssn Samba smbd 3.0.20-Debian (workgroup: WORKGROUP)
+512/tcp   open  exec?
+513/tcp   open  login
+514/tcp   open  tcpwrapped
+1099/tcp  open  java-rmi    GNU Classpath grmiregistry
+1524/tcp  open  ingreslock?
+| fingerprint-strings: 
+|   GenericLines: 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/#
+|   GetRequest: 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# GET / HTTP/1.0
+|     <HTML>
+|     <HEAD>
+|     <TITLE>Directory /</TITLE>
+|     <BASE HREF="file:/">
+|     </HEAD>
+|     <BODY>
+|     <H1>Directory listing of /</H1>
+|     <UL>
+|     <LI><A HREF="./">./</A>
+|     <LI><A HREF="../">../</A>
+|     <LI><A HREF=".dockerenv">.dockerenv</A>
+|     <LI><A HREF="bin/">bin/</A>
+|     <LI><A HREF="boot/">boot/</A>
+|     <LI><A HREF="cdrom/">cdrom/</A>
+|     <LI><A HREF="core">core</A>
+|     <LI><A HREF="dev/">dev/</A>
+|     <LI><A HREF="etc/">etc/</A>
+|     <LI><A HREF="home/">home/</A>
+|     <LI><A HREF="initrd/">initrd/</A>
+|     <LI><A HREF="initrd.img">initrd.img</A>
+|     <LI><A HREF="lib/">lib/</A>
+|     <LI><A HREF="lost%2Bfound/">lost+found/</A>
+|     <LI><A HREF="media/">media/</A>
+|     <LI><A HREF="mnt/">mnt/</A>
+|     <LI><A HREF="nohup.out">nohup.out</A>
+|     <LI><A HREF="opt/">opt/</A>
+|     <LI><A HREF="proc/">proc/</A>
+|     <LI><A HREF="root/">root/</A>
+|     <LI><A HREF="sbin/">sbin/</A>
+|     <LI><A HREF="srv/">srv/</A>
+|     <LI><A HREF="sys/">sys/</A>
+|     <LI><A HREF="
+|   HTTPOptions: 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# OPTIONS / HTTP/1.0
+|     bash: OPTIONS: command not found
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/#
+|   NULL: 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/#
+|   RTSPRequest: 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# OPTIONS / RTSP/1.0
+|     bash: OPTIONS: command not found
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|     root@metasploitable:/# 
+|     ]0;@metasploitable: /
+|_    root@metasploitable:/#
+2121/tcp  open  ftp         ProFTPD 1.3.1
+3306/tcp  open  mysql       MySQL 5.0.51a-3ubuntu5
+| mysql-info: 
+|   Protocol: 10
+|   Version: 5.0.51a-3ubuntu5
+|   Thread ID: 20
+|   Capabilities flags: 43564
+|   Some Capabilities: Speaks41ProtocolNew, SupportsTransactions, LongColumnFlag, SwitchToSSLAfterHandshake, Support41Auth, SupportsCompression, ConnectWithDatabase
+|   Status: Autocommit
+|_  Salt: @(FgVY<`OIa,VNe/ZW%R
+3632/tcp  open  distccd     distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))
+5432/tcp  open  postgresql  PostgreSQL DB 8.3.0 - 8.3.7
+|_ssl-date: 2026-12-02T12:15:50+00:00; 0s from scanner time.
+| ssl-cert: Subject: commonName=ubuntu804-base.localdomain/organizationName=OCOSA/stateOrProvinceName=There is no such thing outside US/countryName=XX
+| Not valid before: 2010-03-17T14:07:45
+|_Not valid after:  2010-04-16T14:07:45
+5900/tcp  open  vnc         VNC (protocol 3.3)
+| vnc-info: 
+|   Protocol version: 3.3
+|   Security types: 
+|_    VNC Authentication (2)
+6000/tcp  open  X11         (access denied)
+6667/tcp  open  irc         UnrealIRCd
+6697/tcp  open  irc         UnrealIRCd
+8009/tcp  open  ajp13       Apache Jserv (Protocol v1.3)
+|_ajp-methods: Failed to get a valid response for the OPTION request
+8180/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
+|_http-favicon: Apache Tomcat
+|_http-server-header: Apache-Coyote/1.1
+|_http-title: Apache Tomcat/5.5
+8787/tcp  open  drb         Ruby DRb RMI (Ruby 1.8; path /usr/lib/ruby/1.8/drb)
+38609/tcp open  java-rmi    GNU Classpath grmiregistry
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port1524-TCP:V=7.991%I=7%D=12/2%Time=6B100B5B%P=x86_64-pc-linux-gnu%r(N
+SF:ULL,2E,"\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20")%r
+SF:(GenericLines,EA,"\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:
+SF:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x
+SF:1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@met
+SF:asploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitabl
+SF:e:\x20/\x07root@metasploitable:/#\x20")%r(GetRequest,4F1,"\x1b\]0;@meta
+SF:sploitable:\x20/\x07root@metasploitable:/#\x20GET\x20/\x20HTTP/1\.0\n<H
+SF:TML>\n<HEAD>\n<TITLE>Directory\x20/</TITLE>\n<BASE\x20HREF=\"file:/\">\
+SF:n</HEAD>\n<BODY>\n<H1>Directory\x20listing\x20of\x20/</H1>\n<UL>\n<LI><
+SF:A\x20HREF=\"\./\">\./</A>\n<LI><A\x20HREF=\"\.\./\">\.\./</A>\n<LI><A\x
+SF:20HREF=\"\.dockerenv\">\.dockerenv</A>\n<LI><A\x20HREF=\"bin/\">bin/</A
+SF:>\n<LI><A\x20HREF=\"boot/\">boot/</A>\n<LI><A\x20HREF=\"cdrom/\">cdrom/
+SF:</A>\n<LI><A\x20HREF=\"core\">core</A>\n<LI><A\x20HREF=\"dev/\">dev/</A
+SF:>\n<LI><A\x20HREF=\"etc/\">etc/</A>\n<LI><A\x20HREF=\"home/\">home/</A>
+SF:\n<LI><A\x20HREF=\"initrd/\">initrd/</A>\n<LI><A\x20HREF=\"initrd\.img\
+SF:">initrd\.img</A>\n<LI><A\x20HREF=\"lib/\">lib/</A>\n<LI><A\x20HREF=\"l
+SF:ost%2Bfound/\">lost\+found/</A>\n<LI><A\x20HREF=\"media/\">media/</A>\n
+SF:<LI><A\x20HREF=\"mnt/\">mnt/</A>\n<LI><A\x20HREF=\"nohup\.out\">nohup\.
+SF:out</A>\n<LI><A\x20HREF=\"opt/\">opt/</A>\n<LI><A\x20HREF=\"proc/\">pro
+SF:c/</A>\n<LI><A\x20HREF=\"root/\">root/</A>\n<LI><A\x20HREF=\"sbin/\">sb
+SF:in/</A>\n<LI><A\x20HREF=\"srv/\">srv/</A>\n<LI><A\x20HREF=\"sys/\">sys/
+SF:</A>\n<LI><A\x20HREF=\"")%r(HTTPOptions,11D,"\x1b\]0;@metasploitable:\x
+SF:20/\x07root@metasploitable:/#\x20OPTIONS\x20/\x20HTTP/1\.0\nbash:\x20OP
+SF:TIONS:\x20command\x20not\x20found\n\x1b\]0;@metasploitable:\x20/\x07roo
+SF:t@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasplo
+SF:itable:/#\x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\
+SF:x20\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20")%r(RT
+SF:SPRequest,11D,"\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\
+SF:x20OPTIONS\x20/\x20RTSP/1\.0\nbash:\x20OPTIONS:\x20command\x20not\x20fo
+SF:und\n\x1b\]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\
+SF:]0;@metasploitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasp
+SF:loitable:\x20/\x07root@metasploitable:/#\x20\n\x1b\]0;@metasploitable:\
+SF:x20/\x07root@metasploitable:/#\x20");
+MAC Address: D2:0D:AA:4C:9F:E9 (Unknown)
+Service Info: Hosts:  metasploitable.localdomain, irc.Metasploitable.LAN; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+Host script results:
+|_nbstat: NetBIOS name: METASPLOITABLE, NetBIOS user: <unknown>, NetBIOS MAC: <unknown> (unknown)
+|_clock-skew: mean: 1h14m59s, deviation: 2h30m00s, median: 0s
+| smb-security-mode: 
+|   account_used: <blank>
+|   authentication_level: user
+|   challenge_response: supported
+|_  message_signing: disabled (dangerous, but default)
+| smb-os-discovery: 
+|   OS: Unix (Samba 3.0.20-Debian)
+|   Computer name: metasploitable
+|   NetBIOS computer name: 
+|   Domain name: 
+|   FQDN: metasploitable
+|_  System time: 2026-12-02T07:15:41-05:00
+|_smb2-time: Protocol negotiation failed (SMB2)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec  2 12:15:50 2026 -- 1 IP address (1 host up) scanned in 163.14 seconds
